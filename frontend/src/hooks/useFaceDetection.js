@@ -22,7 +22,7 @@ const createFaceLandmarker = async () => {
     return await FaceLandmarker.createFromOptions(vision, {
       ...options,
       baseOptions: {
-        modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
+        modelAssetPath: '/models/face_landmarker.task',
         delegate: 'GPU',
       },
     });
@@ -31,7 +31,7 @@ const createFaceLandmarker = async () => {
     return FaceLandmarker.createFromOptions(vision, {
       ...options,
       baseOptions: {
-        modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
+        modelAssetPath: '/models/face_landmarker.task',
         delegate: 'CPU',
       },
     });
