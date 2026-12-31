@@ -20,6 +20,7 @@ async def connect_to_mongo():
         settings.MONGO_URI,
         maxPoolSize=20,
         minPoolSize=5
+        serverSelectionTimeoutMS=5000
     )
     db_manager.db = db_manager.client[settings.DATABASE_NAME]
     

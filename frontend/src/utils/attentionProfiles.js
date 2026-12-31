@@ -6,7 +6,7 @@ export const ATTENTION_PROFILES = {
     id: 'standard',
     name: 'ריכוז סטנדרטי (Standard)',
     description: 'פרופיל מאוזן המאפשר תנועות ראש קלות ופעימות הסחת דעת קצרות.',
-    threshold: 65,
+    threshold: 40,
     bufferTimeSeconds: 3.5,
     minFaceDetectionConfidence: 0.6,
     color: '#6d28d9',

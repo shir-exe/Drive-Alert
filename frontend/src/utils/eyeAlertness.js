@@ -1,5 +1,5 @@
 const DROWSY_PERCLOS_THRESHOLD = 0.2;
-const MIN_SCORE_SAMPLES = 30;
+const MIN_SCORE_SAMPLES = 150;
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 

@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import Optional
 from pydantic import BaseModel, EmailStr, Field
+from pydantic import field_validator
 
 
 class UserBase(BaseModel):
@@ -13,11 +14,23 @@ class UserBase(BaseModel):
 class UserCreate(UserBase):
     full_name: str = Field(..., min_length=1, max_length=100)
     password: str = Field(..., min_length=8, description="Plain text password")
+    @field_validator("password")
+    @classmethod
+    def check_length(cls, v):
+        if len(v.encode("utf-8")) > 72:
+             raise ValueError("Password is too long")
+    return v
 
 
 class UserLogin(BaseModel):
     username_or_email: str
     password: str
+    @field_validator("password")
+    @classmethod
+    def check_length(cls, v):
+       if len(v.encode("utf-8")) > 72:
+            raise ValueError("Password is too long")
+    return v
 
 
 class UserResponse(UserBase):
